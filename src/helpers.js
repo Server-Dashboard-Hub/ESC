@@ -3,6 +3,25 @@
 // ============================================================
 import { KEY } from './data.js';
 
+// Standard-Hallen (greifen, wenn in der Datenbank keine Halle/Kapazität steht)
+export const VENUE_DEFAULTS = {
+  "2027_main": ["Arena Burgas", "geplant ca. 12.000 Zuschauer"],
+  "2026_main": ["Stadthalle", "ca. 11.000 Zuschauer"],
+  "2026_junior": ["MFCC", "ca. 4.000 Zuschauer"],
+  "2026_asia": ["IdeaLive Arena", "über 4.000 Zuschauer"],
+  "2025_main": ["St. Jakobshalle", "6.500 Zuschauer"],
+  "2025_junior": ["Gymnastic Hall", "knapp 1.300 Zuschauer"],
+  "2024_main": ["Malmö Arena", "ca. 7.500 Zuschauer"],
+  "2024_junior": ["Caja Mágica", "knapp 7.000 Zuschauer"],
+  "2023_main": ["M&S Bank Arena", "ca. 6.000 Zuschauer"],
+  "2023_junior": ["Palais Nikaïa", "ca. 5.000 Zuschauer"],
+  "2022_main": ["PalaOlimpico", "ca. 7.000 Zuschauer"],
+  "2022_junior": ["Demirchyan Arena", "6.000 Plätze"],
+  "2021_main": ["Rotterdam Ahoy", "3.500 Zuschauer"],
+  "2021_junior": ["Seine Musicale", "ca. 4.250 Zuschauer"],
+};
+
+
 export const esc = (s) => String(s ? s : "");
 
 export const idx = (id) => +String(id).split("-").pop();
@@ -156,7 +175,7 @@ export const fromTree = (t) => {
           }
         }
       }
-      r.years.push({ id, year: +o.year || +id.split("_")[0], suffix: o.suffix || "", city: o.city, hostCc: o.hostCc, venue: o.venue, capacity: o.capacity, splitAfter: o.splitAfter, showDates: o.showDates || {}, bgImage: o.bgImage, shows });
+      r.years.push({ id, year: +o.year || +id.split("_")[0], suffix: o.suffix || "", city: o.city, hostCc: o.hostCc, venue: o.venue || (VENUE_DEFAULTS[id] || [])[0], capacity: o.capacity || (VENUE_DEFAULTS[id] || [])[1], splitAfter: o.splitAfter, showDates: o.showDates || {}, bgImage: o.bgImage, shows });
     }
   }
   r.years.sort((a, b) => b.year - a.year || b.id.localeCompare(a.id));
