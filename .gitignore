@@ -1,0 +1,18 @@
+# Abhaengigkeiten & Build
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+
+# Alter Upload-Weg / Sicherungen / Notizen (gehoeren nicht ins Repo)
+.deploy
+esc-app-backup
+zoomfix-backup
+Claude outputs
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store

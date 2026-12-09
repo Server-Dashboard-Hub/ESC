@@ -1,0 +1,11 @@
+/* ==========================================================================
+   FESTE LAYOUT-BREITE + FESTE GRUNDSCHRIFTGROESSE (Desktop / Maus)
+   Das Layout ist immer 1900 px breit. zoomlock skaliert es auf die Fensterbreite,
+   dadurch aendert Browser-Zoom nichts an Groesse und Anordnung (egal wie hoch der Zoom ist).
+   Die Klasse html.zl setzt zoomlock nur bei Geraeten mit Maus (pointer:fine); Handys/Tablets bleiben responsiv.
+   --vw ersetzt 1vw: im Desktop-Modus = 1/100 der festen Layout-Breite.
+   ========================================================================== */
+:root { --vw: 1vw; }
+html.zl { --vw: 19px; font-size: 18px !important; overflow-x: hidden !important; }
+html.zl body { min-width: 1900px !important; overflow-x: visible !important; }
+html.zl #root { width: 1900px; margin-left: auto; margin-right: auto; }
